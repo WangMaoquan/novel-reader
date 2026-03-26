@@ -5,41 +5,41 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
-} from 'typeorm'
-import { User } from '../user/user.entity'
-import { Book } from '../book/book.entity'
+} from 'typeorm';
+import { User } from '../user/user.entity';
+import { Book } from '../book/book.entity';
 
 @Entity('bookmarks')
 export class Bookmark {
   @PrimaryGeneratedColumn('uuid')
-  id: string
+  id: string;
 
   @Column()
-  userId: string
+  userId: string;
 
   @Column()
-  bookId: string
+  bookId: string;
 
   @Column()
-  chapterIndex: number
+  chapterIndex: number;
 
   @Column()
-  position: number
+  position: number;
 
   @Column('text')
-  content: string
+  content: string;
 
   @Column('text', { nullable: true })
-  note: string
+  note: string;
 
   @ManyToOne(() => User, user => user.bookmarks, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
-  user: User
+  user: User;
 
   @ManyToOne(() => Book, book => book.bookmarks, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'bookId' })
-  book: Book
+  book: Book;
 
   @CreateDateColumn()
-  createdAt: Date
+  createdAt: Date;
 }

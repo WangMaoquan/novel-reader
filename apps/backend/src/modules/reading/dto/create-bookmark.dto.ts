@@ -1,22 +1,22 @@
-import { IsString, IsNumber, IsOptional, IsNotEmpty, Min } from 'class-validator'
+import { IsString, IsNumber, IsOptional, IsNotEmpty, Min } from 'class-validator';
 
 export class CreateBookmarkDto {
   @IsString()
-  bookId: string
+  bookId: string;
 
   @IsNumber()
   @Min(0)
-  position: number
+  position: number;
 
   @IsString()
   @IsNotEmpty()
-  title: string
+  title: string;
 
   @IsString()
   @IsOptional()
-  note?: string
+  note?: string;
 
   @IsNumber()
   @IsOptional()
-  chapter?: number
+  chapter?: number;
 }

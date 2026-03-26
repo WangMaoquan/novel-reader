@@ -6,53 +6,53 @@ import {
   ManyToOne,
   OneToMany,
   JoinColumn,
-} from 'typeorm'
-import { User } from '../user/user.entity'
-import { ReadingProgress } from '../reading/reading-progress.entity'
-import { Bookmark } from '../reading/bookmark.entity'
+} from 'typeorm';
+import { User } from '../user/user.entity';
+import { ReadingProgress } from '../reading/reading-progress.entity';
+import { Bookmark } from '../reading/bookmark.entity';
 
 @Entity('books')
 export class Book {
   @PrimaryGeneratedColumn('uuid')
-  id: string
+  id: string;
 
   @Column()
-  title: string
+  title: string;
 
   @Column({ nullable: true })
-  author: string
+  author: string;
 
   @Column({ nullable: true })
-  cover: string
+  cover: string;
 
   @Column()
-  filePath: string
+  filePath: string;
 
   @Column()
-  fileType: string
+  fileType: string;
 
   @Column('bigint')
-  fileSize: number
+  fileSize: number;
 
   @Column({ default: 0 })
-  totalChapters: number
+  totalChapters: number;
 
   @Column('json', { nullable: true })
-  chapters: Array<{ index: number; title: string; href?: string }>
+  chapters: Array<{ index: number; title: string; href?: string }>;
 
   @Column()
-  userId: string
+  userId: string;
 
   @ManyToOne(() => User, user => user.books, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
-  user: User
+  user: User;
 
   @OneToMany(() => ReadingProgress, progress => progress.book)
-  readingProgress: ReadingProgress[]
+  readingProgress: ReadingProgress[];
 
   @OneToMany(() => Bookmark, bookmark => bookmark.book)
-  bookmarks: Bookmark[]
+  bookmarks: Bookmark[];
 
   @CreateDateColumn()
-  createdAt: Date
+  createdAt: Date;
 }

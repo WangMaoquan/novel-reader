@@ -1,10 +1,10 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
-import { Repository } from 'typeorm'
-import { Book } from './book.entity'
-import { TxtParserService } from './txt-parser.service'
-import { EpubParserService } from './epub-parser.service'
-import * as fs from 'fs'
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Book } from './book.entity';
+import { TxtParserService } from './txt-parser.service';
+import { EpubParserService } from './epub-parser.service';
+import * as fs from 'fs';
 
 @Injectable()
 export class BookService {
@@ -12,68 +12,68 @@ export class BookService {
     @InjectRepository(Book)
     private bookRepository: Repository<Book>,
     private txtParserService: TxtParserService,
-    private epubParserService: EpubParserService
+    private epubParserService: EpubParserService,
   ) {}
 
   async findAll(userId: string): Promise<Book[]> {
     return this.bookRepository.find({
       where: { userId },
       order: { createdAt: 'DESC' },
-    })
+    });
   }
 
   async findOne(id: string, userId: string): Promise<Book> {
     const book = await this.bookRepository.findOne({
       where: { id, userId },
-    })
+    });
     if (!book) {
-      throw new NotFoundException('书籍不存在')
+      throw new NotFoundException('书籍不存在');
     }
-    return book
+    return book;
   }
 
   async create(
     userId: string,
     data: {
-      title: string
-      author?: string
-      cover?: string
-      filePath: string
-      fileType: string
-      fileSize: number
-      totalChapters: number
-      chapters: Array<{ index: number; title: string; href?: string }>
-    }
+      title: string;
+      author?: string;
+      cover?: string;
+      filePath: string;
+      fileType: string;
+      fileSize: number;
+      totalChapters: number;
+      chapters: Array<{ index: number; title: string; href?: string }>;
+    },
   ): Promise<Book> {
     const book = this.bookRepository.create({
       ...data,
       userId,
-    })
-    return this.bookRepository.save(book)
+    });
+    return this.bookRepository.save(book);
   }
 
   async uploadAndCreate(userId: string, file: Express.Multer.File): Promise<Book> {
-    const fileType = file.originalname.toLowerCase().split('.').pop()
+    const fileType = file.originalname.toLowerCase().split('.').pop();
 
-    let title = file.originalname.replace(/\.[^.]+$/, '')
-    let author: string | undefined
-    let cover: string | undefined
-    let chapters: Array<{ index: number; title: string; href?: string }>
-    let totalChapters: number
+    let title = file.originalname.replace(/\.[^.]+$/, '');
+    let author: string | undefined;
+    let cover: string | undefined;
+    let chapters: Array<{ index: number; title: string; href?: string }>;
+    let totalChapters: number;
 
     if (fileType === 'txt') {
-      const result = await this.txtParserService.parse(file.path)
-      chapters = this.txtParserService.getChapterList(result.chapters)
-      totalChapters = result.totalChapters
+      const result = await this.txtParserService.parse(file.path);
+      chapters = this.txtParserService.getChapterList(result.chapters);
+      totalChapters = result.totalChapters;
     } else if (fileType === 'epub') {
-      const result = await this.epubParserService.parse(file.path)
-      title = result.metadata.title || title
-      author = result.metadata.author
-      cover = result.metadata.cover
-      chapters = this.epubParserService.getChapterList(result.chapters)
-      totalChapters = result.totalChapters
+      const result = await this.epubParserService.parse(file.path);
+      title = result.metadata.title || title;
+      author = result.metadata.author;
+      cover = result.metadata.cover;
+      chapters = this.epubParserService.getChapterList(result.chapters);
+      totalChapters = result.totalChapters;
     } else {
-      throw new BadRequestException('不支持的文件类型')
+      throw new BadRequestException('不支持的文件类型');
     }
 
     return this.create(userId, {
@@ -85,14 +85,14 @@ export class BookService {
       fileSize: file.size,
       totalChapters,
       chapters,
-    })
+    });
   }
 
   async remove(id: string, userId: string): Promise<void> {
-    const book = await this.findOne(id, userId)
+    const book = await this.findOne(id, userId);
     if (book.filePath && fs.existsSync(book.filePath)) {
-      fs.unlinkSync(book.filePath)
+      fs.unlinkSync(book.filePath);
     }
-    await this.bookRepository.remove(book)
+    await this.bookRepository.remove(book);
   }
 }

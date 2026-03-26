@@ -1,37 +1,37 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, OneToMany } from 'typeorm'
-import { Book } from '../book/book.entity'
-import { ReadingProgress } from '../reading/reading-progress.entity'
-import { Bookmark } from '../reading/bookmark.entity'
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, OneToMany } from 'typeorm';
+import { Book } from '../book/book.entity';
+import { ReadingProgress } from '../reading/reading-progress.entity';
+import { Bookmark } from '../reading/bookmark.entity';
 
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: string
+  id: string;
 
   @Column({ unique: true })
-  email: string
+  email: string;
 
   @Column()
-  password: string
+  password: string;
 
   @Column({ nullable: true })
-  nickname: string
+  nickname: string;
 
   @Column({ nullable: true })
-  avatar: string
+  avatar: string;
 
   @Column('json', { nullable: true })
-  settings: Record<string, unknown>
+  settings: Record<string, unknown>;
 
   @CreateDateColumn()
-  createdAt: Date
+  createdAt: Date;
 
   @OneToMany(() => Book, book => book.user)
-  books: Book[]
+  books: Book[];
 
   @OneToMany(() => ReadingProgress, progress => progress.user)
-  readingProgress: ReadingProgress[]
+  readingProgress: ReadingProgress[];
 
   @OneToMany(() => Bookmark, bookmark => bookmark.user)
-  bookmarks: Bookmark[]
+  bookmarks: Bookmark[];
 }

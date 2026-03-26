@@ -1,27 +1,27 @@
-import { IsString, IsNumber, IsObject, IsOptional, Min, Max } from 'class-validator'
+import { IsString, IsNumber, IsObject, IsOptional, Min, Max } from 'class-validator';
 
 export class SaveReadingProgressDto {
   @IsString()
-  bookId: string
+  bookId: string;
 
   @IsNumber()
   @Min(0)
-  currentPage: number
+  currentPage: number;
 
   @IsNumber()
   @Min(0)
-  totalPages: number
+  totalPages: number;
 
   @IsNumber()
   @Min(0)
   @Max(100)
-  percentage: number
+  percentage: number;
 
   @IsObject()
   @IsOptional()
   metadata?: {
-    chapter?: string
-    position?: number
-    lastReadAt?: Date
-  }
+    chapter?: string;
+    position?: number;
+    lastReadAt?: Date;
+  };
 }

@@ -9,11 +9,11 @@ import {
   UseInterceptors,
   UploadedFile,
   BadRequestException,
-} from '@nestjs/common'
-import { FileInterceptor } from '@nestjs/platform-express'
-import { BookService } from './book.service'
-import { JwtAuthGuard } from '../auth/jwt-auth.guard'
-import { Book } from './book.entity'
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { BookService } from './book.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Book } from './book.entity';
 
 @Controller('books')
 @UseGuards(JwtAuthGuard)
@@ -22,12 +22,12 @@ export class BookController {
 
   @Get()
   findAll(@Request() req: { user: { id: string } }): Promise<Book[]> {
-    return this.bookService.findAll(req.user.id)
+    return this.bookService.findAll(req.user.id);
   }
 
   @Get(':id')
   findOne(@Param('id') id: string, @Request() req: { user: { id: string } }): Promise<Book> {
-    return this.bookService.findOne(id, req.user.id)
+    return this.bookService.findOne(id, req.user.id);
   }
 
   @Post()
@@ -35,28 +35,28 @@ export class BookController {
     FileInterceptor('file', {
       dest: 'uploads/',
       limits: { fileSize: 50 * 1024 * 1024 },
-    })
+    }),
   )
   async upload(
     @UploadedFile() file: Express.Multer.File,
-    @Request() req: { user: { id: string } }
+    @Request() req: { user: { id: string } },
   ): Promise<Book> {
     if (!file) {
-      throw new BadRequestException('请上传文件')
+      throw new BadRequestException('请上传文件');
     }
-    const ext = file.originalname.toLowerCase().split('.').pop()
+    const ext = file.originalname.toLowerCase().split('.').pop();
     if (!['txt', 'epub'].includes(ext || '')) {
-      throw new BadRequestException('只支持 TXT 和 EPUB 格式')
+      throw new BadRequestException('只支持 TXT 和 EPUB 格式');
     }
-    return this.bookService.uploadAndCreate(req.user.id, file)
+    return this.bookService.uploadAndCreate(req.user.id, file);
   }
 
   @Delete(':id')
   async remove(
     @Param('id') id: string,
-    @Request() req: { user: { id: string } }
+    @Request() req: { user: { id: string } },
   ): Promise<{ success: boolean }> {
-    await this.bookService.remove(id, req.user.id)
-    return { success: true }
+    await this.bookService.remove(id, req.user.id);
+    return { success: true };
   }
 }

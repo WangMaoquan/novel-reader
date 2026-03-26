@@ -1,6 +1,6 @@
-import { Controller, Post, Body, UseGuards, Request } from '@nestjs/common'
-import { AuthService } from './auth.service'
-import { LocalAuthGuard } from './local-auth.guard'
+import { Controller, Post, Body, UseGuards, Request } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { LocalAuthGuard } from './local-auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -10,14 +10,14 @@ export class AuthController {
   async register(
     @Body('email') email: string,
     @Body('password') password: string,
-    @Body('nickname') nickname: string
+    @Body('nickname') nickname: string,
   ) {
-    return this.authService.register(email, password, nickname)
+    return this.authService.register(email, password, nickname);
   }
 
   @UseGuards(LocalAuthGuard)
   @Post('login')
   async login(@Request() req: { user: Partial<{ id: string; email: string }> }) {
-    return this.authService.login(req.user)
+    return this.authService.login(req.user);
   }
 }
