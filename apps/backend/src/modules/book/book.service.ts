@@ -95,4 +95,12 @@ export class BookService {
     }
     await this.bookRepository.remove(book);
   }
+
+  async getContent(id: string, userId: string): Promise<string> {
+    const book = await this.findOne(id, userId);
+    if (!book.filePath || !fs.existsSync(book.filePath)) {
+      throw new NotFoundException('书籍文件不存在');
+    }
+    return fs.readFileSync(book.filePath, 'utf-8');
+  }
 }

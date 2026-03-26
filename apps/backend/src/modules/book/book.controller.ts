@@ -59,4 +59,12 @@ export class BookController {
     await this.bookService.remove(id, req.user.id);
     return { success: true };
   }
+
+  @Get(':id/content')
+  async getContent(
+    @Param('id') id: string,
+    @Request() req: { user: { id: string } },
+  ): Promise<string> {
+    return this.bookService.getContent(id, req.user.id);
+  }
 }
