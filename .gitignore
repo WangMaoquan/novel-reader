@@ -40,3 +40,6 @@ apps/backend/data/
 *.tmp
 *.temp
 .cache/
+
+# Project files
+TASKS.md
