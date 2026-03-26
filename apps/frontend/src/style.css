@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* 自定义主题变量 */
+@theme {
+  --color-reader-light: #faf8f5;
+  --color-reader-sepia: #f4ecd8;
+  --color-reader-dark: #1a1a1a;
+  --font-family-serif: Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* 基础样式 */
+html {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900;
+  @apply dark:bg-gray-900 dark:text-gray-100;
+}
