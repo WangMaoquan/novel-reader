@@ -56,9 +56,15 @@ export class AuthService {
   }
 
   async login(
-    user: Omit<User, 'password'>
+    user: Partial<{ id: string; email: string }>
   ): Promise<{ token: string; user: Omit<User, 'password'> }> {
-    const token = this.jwtService.sign({ userId: user.id, email: user.email })
-    return { token, user }
+    const dbUser = await this.userRepository.findOne({ where: { id: user.id } })
+    if (!dbUser) {
+      throw new UnauthorizedException('用户不存在')
+    }
+    const token = this.jwtService.sign({ userId: dbUser.id, email: dbUser.email })
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password: _, ...result } = dbUser
+    return { token, user: result }
   }
 }

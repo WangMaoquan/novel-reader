@@ -2,8 +2,8 @@ import { Controller, Post, Body, Get, Param, Delete, Put, UseGuards } from '@nes
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger'
 import { ReadingProgressService } from './reading-progress.service'
 import { SaveReadingProgressDto } from './dto/save-reading-progress.dto'
-import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard'
-import { CurrentUser } from '../../auth/decorators/current-user.decorator'
+import { JwtAuthGuard } from '../auth/jwt-auth.guard'
+import { CurrentUser } from '../auth/decorators/current-user.decorator'
 
 @ApiTags('reading-progress')
 @Controller('reading-progress')

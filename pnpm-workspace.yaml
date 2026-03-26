@@ -1,2 +1,10 @@
 packages:
-  - 'apps/*'
+  - apps/*
+
+ignoredBuiltDependencies:
+  - better-sqlite3
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - core-js
+  - es5-ext

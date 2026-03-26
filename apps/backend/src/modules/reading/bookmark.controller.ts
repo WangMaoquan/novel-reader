@@ -2,8 +2,8 @@ import { Controller, Post, Body, Get, Param, Delete, UseGuards } from '@nestjs/c
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger'
 import { BookmarkService } from './bookmark.service'
 import { CreateBookmarkDto } from './dto/create-bookmark.dto'
-import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard'
-import { CurrentUser } from '../../auth/decorators/current-user.decorator'
+import { JwtAuthGuard } from '../auth/jwt-auth.guard'
+import { CurrentUser } from '../auth/decorators/current-user.decorator'
 
 @ApiTags('bookmarks')
 @Controller('bookmarks')

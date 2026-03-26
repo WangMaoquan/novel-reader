@@ -20,7 +20,7 @@ export class User {
   @Column({ nullable: true })
   avatar: string
 
-  @Column('json', { default: {} })
+  @Column('json', { nullable: true })
   settings: Record<string, unknown>
 
   @CreateDateColumn()

@@ -13,8 +13,9 @@ import { UploadModule } from './modules/upload/upload.module'
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        type: 'better-sqlite3',
-        database: configService.get('DB_PATH', 'data/novel-reader.db'),
+        type: 'sqljs',
+        autoSave: true,
+        location: configService.get('DB_PATH', 'data/novel-reader.db'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: configService.get('NODE_ENV') !== 'production',
         autoLoadEntities: true,
