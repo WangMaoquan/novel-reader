@@ -1,8 +1,12 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import * as morgan from 'morgan';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Morgan 日志中间件
+  app.use(morgan('dev'));
 
   // CORS 配置
   app.enableCors({
