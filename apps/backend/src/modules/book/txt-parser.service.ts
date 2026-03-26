@@ -9,7 +9,6 @@ export interface ParsedChapter {
 
 @Injectable()
 export class TxtParserService {
-  // 常见章节标题正则
   private readonly chapterPatterns = [
     /^第[零一二三四五六七八九十百千万\d]+[章回节卷部篇集话][\s\S]{0,30}$/gm,
     /^[零一二三四五六七八九十百千万\d]+[、.\s][\s\S]{0,30}$/gm,
@@ -20,7 +19,6 @@ export class TxtParserService {
   async parse(filePath: string): Promise<{ chapters: ParsedChapter[]; totalChapters: number }> {
     const content = fs.readFileSync(filePath, 'utf-8')
 
-    // 尝试按章节分割
     let chapters: ParsedChapter[] = []
 
     for (const pattern of this.chapterPatterns) {
@@ -30,7 +28,6 @@ export class TxtParserService {
       }
     }
 
-    // 如果没有识别到章节，将整个内容作为一章
     if (chapters.length <= 1) {
       chapters = [
         {

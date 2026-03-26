@@ -1,13 +1,18 @@
-import { Injectable, NotFoundException } from '@nestjs/common'
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import { Book } from './book.entity'
+import { TxtParserService } from './txt-parser.service'
+import { EpubParserService } from './epub-parser.service'
+import * as fs from 'fs'
 
 @Injectable()
 export class BookService {
   constructor(
     @InjectRepository(Book)
-    private bookRepository: Repository<Book>
+    private bookRepository: Repository<Book>,
+    private txtParserService: TxtParserService,
+    private epubParserService: EpubParserService
   ) {}
 
   async findAll(userId: string): Promise<Book[]> {
@@ -47,8 +52,47 @@ export class BookService {
     return this.bookRepository.save(book)
   }
 
+  async uploadAndCreate(userId: string, file: Express.Multer.File): Promise<Book> {
+    const fileType = file.originalname.toLowerCase().split('.').pop()
+
+    let title = file.originalname.replace(/\.[^.]+$/, '')
+    let author: string | undefined
+    let cover: string | undefined
+    let chapters: Array<{ index: number; title: string; href?: string }>
+    let totalChapters: number
+
+    if (fileType === 'txt') {
+      const result = await this.txtParserService.parse(file.path)
+      chapters = this.txtParserService.getChapterList(result.chapters)
+      totalChapters = result.totalChapters
+    } else if (fileType === 'epub') {
+      const result = await this.epubParserService.parse(file.path)
+      title = result.metadata.title || title
+      author = result.metadata.author
+      cover = result.metadata.cover
+      chapters = this.epubParserService.getChapterList(result.chapters)
+      totalChapters = result.totalChapters
+    } else {
+      throw new BadRequestException('不支持的文件类型')
+    }
+
+    return this.create(userId, {
+      title,
+      author,
+      cover,
+      filePath: file.path,
+      fileType: fileType || '',
+      fileSize: file.size,
+      totalChapters,
+      chapters,
+    })
+  }
+
   async remove(id: string, userId: string): Promise<void> {
     const book = await this.findOne(id, userId)
+    if (book.filePath && fs.existsSync(book.filePath)) {
+      fs.unlinkSync(book.filePath)
+    }
     await this.bookRepository.remove(book)
   }
 }
