@@ -17,8 +17,10 @@ async function bootstrap() {
   // 全局前缀
   app.setGlobalPrefix('api');
 
-  await app.listen(3000);
-  console.log('Backend running on http://localhost:3000');
+  // 开发环境监听所有网络接口，局域网可访问
+  const host = process.env.NODE_ENV === 'production' ? 'localhost' : '0.0.0.0';
+  await app.listen(3000, host);
+  console.log(`Backend running on http://${host}:3000`);
 }
 
 bootstrap();
