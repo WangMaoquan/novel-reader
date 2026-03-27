@@ -14,6 +14,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { BookService } from './book.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Book } from './book.entity';
+import { Chapter } from './chapter.entity';
 
 @Controller('books')
 @UseGuards(JwtAuthGuard)
@@ -66,5 +67,14 @@ export class BookController {
     @Request() req: { user: { id: string } },
   ): Promise<string> {
     return this.bookService.getContent(id, req.user.id);
+  }
+
+  @Get(':id/chapters')
+  async getChapters(
+    @Param('id') id: string,
+    @Request() req: { user: { id: string } },
+  ): Promise<Chapter[]> {
+    await this.bookService.findOne(id, req.user.id);
+    return this.bookService.findChaptersByBookId(id);
   }
 }
