@@ -289,9 +289,16 @@ async function loadBook() {
       chapters.value = chapterList.map((ch: any) => ({
         index: ch.index,
         title: ch.title,
-        content: '', // EPUB 内容需要单独获取
+        content: '',
         href: ch.href,
       }));
+
+      // 加载当前章节内容
+      if (chapters.value.length > 0) {
+        const idx = currentChapterIndex.value || 0;
+        const chapterContent = await bookService.getChapterContent(bookId, idx);
+        currentContent.value = chapterContent;
+      }
     } else {
       // TXT 书籍在前端解析
       const content = await bookService.getBookContent(bookId);
@@ -371,27 +378,48 @@ function handleKeydown(event: KeyboardEvent) {
   }
 }
 
-function prevChapter() {
+async function prevChapter() {
   if (hasPrevChapter.value) {
     currentChapterIndex.value--;
-    currentContent.value = chapters.value[currentChapterIndex.value].content;
+    if (book.value?.fileType === 'epub') {
+      currentContent.value = await bookService.getChapterContent(
+        route.params.bookId as string,
+        currentChapterIndex.value,
+      );
+    } else {
+      currentContent.value = chapters.value[currentChapterIndex.value].content;
+    }
     scrollToTop();
     saveProgress();
   }
 }
 
-function nextChapter() {
+async function nextChapter() {
   if (hasNextChapter.value) {
     currentChapterIndex.value++;
-    currentContent.value = chapters.value[currentChapterIndex.value].content;
+    if (book.value?.fileType === 'epub') {
+      currentContent.value = await bookService.getChapterContent(
+        route.params.bookId as string,
+        currentChapterIndex.value,
+      );
+    } else {
+      currentContent.value = chapters.value[currentChapterIndex.value].content;
+    }
     scrollToTop();
     saveProgress();
   }
 }
 
-function selectChapter(index: number) {
+async function selectChapter(index: number) {
   currentChapterIndex.value = index;
-  currentContent.value = chapters.value[index].content;
+  if (book.value?.fileType === 'epub') {
+    currentContent.value = await bookService.getChapterContent(
+      route.params.bookId as string,
+      index,
+    );
+  } else {
+    currentContent.value = chapters.value[index].content;
+  }
   showToc.value = false;
   scrollToTop();
   saveProgress();
@@ -412,12 +440,13 @@ function scrollToTop() {
 async function saveProgress() {
   if (!book.value) return;
 
-  const totalChars = chapters.value.reduce((sum, ch) => sum + ch.content.length, 0);
+  const totalChars = chapters.value.reduce((sum, ch) => sum + (ch.content?.length || 0), 0);
   const readChars = chapters.value
     .slice(0, currentChapterIndex.value)
-    .reduce((sum, ch) => sum + ch.content.length, 0);
-  const currentChars = currentChapter.value?.content.length || 0;
-  const percentage = Math.round(((readChars + currentChars / 2) / totalChars) * 100);
+    .reduce((sum, ch) => sum + (ch.content?.length || 0), 0);
+  const currentChars = currentChapter.value?.content?.length || 0;
+  const percentage =
+    totalChars > 0 ? Math.round(((readChars + currentChars / 2) / totalChars) * 100) : 0;
 
   try {
     await readingService.saveProgress({
