@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ReadingProgress } from './reading-progress.entity';
@@ -34,24 +34,23 @@ export class ReadingProgressService {
     }
   }
 
-  async getProgress(userId: string, bookId: string): Promise<ReadingProgress> {
+  async getProgress(userId: string, bookId: string): Promise<ReadingProgress | null> {
     const progress = await this.readingProgressRepository.findOne({
       where: { userId, bookId },
     });
 
-    if (!progress) {
-      throw new NotFoundException('未找到该书籍的阅读进度');
-    }
-
-    return progress;
+    return progress || null;
   }
 
   async updateProgress(
     userId: string,
     bookId: string,
     updateData: Partial<SaveReadingProgressDto>,
-  ): Promise<ReadingProgress> {
+  ): Promise<ReadingProgress | null> {
     const progress = await this.getProgress(userId, bookId);
+    if (!progress) {
+      return null;
+    }
 
     Object.assign(progress, updateData);
     return await this.readingProgressRepository.save(progress);
@@ -59,6 +58,9 @@ export class ReadingProgressService {
 
   async deleteProgress(userId: string, bookId: string): Promise<void> {
     const progress = await this.getProgress(userId, bookId);
+    if (!progress) {
+      return;
+    }
     await this.readingProgressRepository.remove(progress);
   }
 }

@@ -1,13 +1,4 @@
-import {
-  Entity,
-  Column,
-  PrimaryGeneratedColumn,
-  CreateDateColumn,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
-import { User } from '../user/user.entity';
-import { Book } from '../book/book.entity';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('bookmarks')
 export class Bookmark {
@@ -20,10 +11,10 @@ export class Bookmark {
   @Column()
   bookId: string;
 
-  @Column()
+  @Column('int')
   chapterIndex: number;
 
-  @Column()
+  @Column('int')
   position: number;
 
   @Column('text')
@@ -32,14 +23,6 @@ export class Bookmark {
   @Column('text', { nullable: true })
   note: string;
 
-  @ManyToOne(() => User, user => user.bookmarks, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'userId' })
-  user: User;
-
-  @ManyToOne(() => Book, book => book.bookmarks, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'bookId' })
-  book: Book;
-
-  @CreateDateColumn()
-  createdAt: Date;
+  @Column('text')
+  createdAt: string;
 }
