@@ -13,6 +13,14 @@ export interface Book {
   createdAt: string;
 }
 
+export interface Chapter {
+  id: string;
+  index: number;
+  title: string;
+  href?: string;
+  bookId: string;
+}
+
 export interface BookListResponse {
   books: Book[];
   total: number;
@@ -54,6 +62,12 @@ export const bookService = {
   // 获取书籍内容（txt）
   async getBookContent(id: string): Promise<string> {
     const response = await api.get<string>(`/books/${id}/content`);
+    return response.data;
+  },
+
+  // 获取章节列表
+  async getChapters(id: string): Promise<Chapter[]> {
+    const response = await api.get<Chapter[]>(`/books/${id}/chapters`);
     return response.data;
   },
 };

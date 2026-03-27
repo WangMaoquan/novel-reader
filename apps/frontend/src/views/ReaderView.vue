@@ -218,7 +218,8 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { bookService, type Book } from '@/services/book';
 import { readingService, type Bookmark } from '@/services/reading';
-import { txtParser, type Chapter } from '@/utils/txtParser';
+import { type Chapter } from '@/services/book';
+import { txtParser } from '@/utils/txtParser';
 import TocPanel from '@/components/TocPanel.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 import BookmarkPanel from '@/components/BookmarkPanel.vue';
@@ -281,12 +282,22 @@ async function loadBook() {
     // 获取书籍详情
     book.value = await bookService.getBook(bookId);
 
-    // 获取书籍内容
-    const content = await bookService.getBookContent(bookId);
-
-    // 解析内容
-    const result = txtParser.parse(content);
-    chapters.value = result.chapters;
+    // 根据书籍类型获取章节
+    if (book.value.fileType === 'epub') {
+      // EPUB 书籍从后端获取章节列表
+      const chapterList = await bookService.getChapters(bookId);
+      chapters.value = chapterList.map((ch: any) => ({
+        index: ch.index,
+        title: ch.title,
+        content: '', // EPUB 内容需要单独获取
+        href: ch.href,
+      }));
+    } else {
+      // TXT 书籍在前端解析
+      const content = await bookService.getBookContent(bookId);
+      const result = txtParser.parse(content);
+      chapters.value = result.chapters;
+    }
 
     // 加载阅读进度
     const progressData = await readingService.getProgress(bookId);
