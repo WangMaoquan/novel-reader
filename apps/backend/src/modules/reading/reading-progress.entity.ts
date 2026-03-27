@@ -20,11 +20,11 @@ export class ReadingProgress {
   @Column({ default: 0 })
   position: number;
 
-  @Column('decimal', { precision: 5, scale: 2, default: 0 })
+  @Column('int', { default: 0 })
   percentage: number;
 
-  @Column({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
-  lastReadAt: Date;
+  @Column({ type: 'text', default: () => 'CURRENT_TIMESTAMP' })
+  lastReadAt: string;
 
   @ManyToOne(() => User, user => user.readingProgress, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
