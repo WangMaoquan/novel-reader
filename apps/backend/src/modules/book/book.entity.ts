@@ -10,6 +10,7 @@ import {
 import { User } from '../user/user.entity';
 import { ReadingProgress } from '../reading/reading-progress.entity';
 import { Bookmark } from '../reading/bookmark.entity';
+import { Chapter } from './chapter.entity';
 
 @Entity('books')
 export class Book {
@@ -37,9 +38,6 @@ export class Book {
   @Column({ default: 0 })
   totalChapters: number;
 
-  @Column('json', { nullable: true })
-  chapters: Array<{ index: number; title: string; href?: string }>;
-
   @Column()
   userId: string;
 
@@ -52,6 +50,9 @@ export class Book {
 
   @OneToMany(() => Bookmark, bookmark => bookmark.book)
   bookmarks: Bookmark[];
+
+  @OneToMany(() => Chapter, chapter => chapter.book)
+  chapters: Chapter[];
 
   @CreateDateColumn()
   createdAt: Date;
