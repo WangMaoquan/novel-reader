@@ -20,8 +20,8 @@ export class User {
   @Column({ nullable: true })
   avatar: string;
 
-  @Column('json', { nullable: true })
-  settings: Record<string, unknown>;
+  @Column({ type: 'text', nullable: true })
+  settings: string;
 
   @CreateDateColumn()
   createdAt: Date;
