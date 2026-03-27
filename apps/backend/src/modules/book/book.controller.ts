@@ -77,4 +77,13 @@ export class BookController {
     await this.bookService.findOne(id, req.user.id);
     return this.bookService.findChaptersByBookId(id);
   }
+
+  @Get(':id/chapters/:chapterIndex/content')
+  async getChapterContent(
+    @Param('id') id: string,
+    @Param('chapterIndex') chapterIndex: number,
+    @Request() req: { user: { id: string } },
+  ): Promise<string> {
+    return this.bookService.getChapterContent(id, chapterIndex, req.user.id);
+  }
 }
