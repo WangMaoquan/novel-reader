@@ -1,7 +1,4 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, OneToMany } from 'typeorm';
-import { Book } from '../book/book.entity';
-import { ReadingProgress } from '../reading/reading-progress.entity';
-import { Bookmark } from '../reading/bookmark.entity';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn } from 'typeorm';
 
 @Entity('users')
 export class User {
@@ -24,14 +21,5 @@ export class User {
   settings: string;
 
   @CreateDateColumn()
-  createdAt: Date;
-
-  @OneToMany(() => Book, book => book.user)
-  books: Book[];
-
-  @OneToMany(() => ReadingProgress, progress => progress.user)
-  readingProgress: ReadingProgress[];
-
-  @OneToMany(() => Bookmark, bookmark => bookmark.user)
-  bookmarks: Bookmark[];
+  createdAt: string;
 }

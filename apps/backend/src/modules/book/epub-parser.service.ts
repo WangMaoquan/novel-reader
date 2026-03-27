@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
-import AdmZip from 'adm-zip';
+import AdmZip = require('adm-zip');
 import { parseStringPromise } from 'xml2js';
 
 export interface EpubChapter {
