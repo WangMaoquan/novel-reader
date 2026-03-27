@@ -70,4 +70,10 @@ export const bookService = {
     const response = await api.get<Chapter[]>(`/books/${id}/chapters`);
     return response.data;
   },
+
+  // 获取章节内容
+  async getChapterContent(bookId: string, chapterIndex: number): Promise<string> {
+    const response = await api.get<string>(`/books/${bookId}/chapters/${chapterIndex}/content`);
+    return response.data;
+  },
 };
