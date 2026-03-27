@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Book } from './book.entity';
+import { Chapter } from './chapter.entity';
 import { TxtParserService } from './txt-parser.service';
 import { EpubParserService } from './epub-parser.service';
 import * as fs from 'fs';
@@ -11,6 +12,8 @@ export class BookService {
   constructor(
     @InjectRepository(Book)
     private bookRepository: Repository<Book>,
+    @InjectRepository(Chapter)
+    private chapterRepository: Repository<Chapter>,
     private txtParserService: TxtParserService,
     private epubParserService: EpubParserService,
   ) {}
@@ -49,7 +52,27 @@ export class BookService {
       ...data,
       userId,
     });
-    return this.bookRepository.save(book);
+    const savedBook = await this.bookRepository.save(book);
+
+    // Create chapter records
+    for (const chapter of data.chapters) {
+      const chapterEntity = this.chapterRepository.create({
+        index: chapter.index,
+        title: chapter.title,
+        href: chapter.href || '',
+        bookId: savedBook.id,
+      });
+      await this.chapterRepository.save(chapterEntity);
+    }
+
+    return savedBook;
+  }
+
+  async findChaptersByBookId(bookId: string): Promise<Chapter[]> {
+    return this.chapterRepository.find({
+      where: { bookId },
+      order: { index: 'ASC' },
+    });
   }
 
   async uploadAndCreate(userId: string, file: Express.Multer.File): Promise<Book> {
