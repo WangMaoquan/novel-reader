@@ -1,5 +1,4 @@
-import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from 'typeorm';
-import { Book } from './book.entity';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('chapters')
 export class Chapter {
@@ -17,8 +16,4 @@ export class Chapter {
 
   @Column()
   bookId: string;
-
-  @ManyToOne(() => Book, book => book.chapters, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'bookId' })
-  book: Book;
 }
