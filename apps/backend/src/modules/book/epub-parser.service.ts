@@ -126,7 +126,8 @@ export class EpubParserService {
         if (titleMatch) {
           title = titleMatch[1].replace(/<[^>]+>/g, '').trim();
         }
-        content = html;
+        // 提取纯文本内容
+        content = this.extractText(html);
       }
 
       chapters.push({
@@ -140,11 +141,32 @@ export class EpubParserService {
     return chapters;
   }
 
-  getChapterList(chapters: EpubChapter[]): Array<{ index: number; title: string; href: string }> {
+  private extractText(html: string): string {
+    // 移除 script 和 style 标签
+    let text = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    text = text.replace(/<style[\s\S]*?<\/style>/gi, '');
+    // 移除所有 HTML 标签
+    text = text.replace(/<[^>]+>/g, '\n');
+    // 移除多余空白
+    text = text.replace(/&nbsp;/g, ' ');
+    text = text.replace(/&lt;/g, '<');
+    text = text.replace(/&gt;/g, '>');
+    text = text.replace(/&amp;/g, '&');
+    // 多个换行合并为一个
+    text = text.replace(/\n+/g, '\n');
+    // 去除首尾空白
+    text = text.trim();
+    return text;
+  }
+
+  getChapterList(
+    chapters: EpubChapter[],
+  ): Array<{ index: number; title: string; href: string; content: string }> {
     return chapters.map(ch => ({
       index: ch.index,
       title: ch.title,
       href: ch.href,
+      content: ch.content || '',
     }));
   }
 }

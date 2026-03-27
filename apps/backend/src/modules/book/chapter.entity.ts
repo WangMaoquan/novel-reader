@@ -14,6 +14,9 @@ export class Chapter {
   @Column({ nullable: true })
   href: string;
 
+  @Column('text', { nullable: true })
+  content: string;
+
   @Column()
   bookId: string;
 }

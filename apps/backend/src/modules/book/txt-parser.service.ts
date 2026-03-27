@@ -70,10 +70,13 @@ export class TxtParserService {
     return chapters;
   }
 
-  getChapterList(chapters: ParsedChapter[]): Array<{ index: number; title: string }> {
+  getChapterList(
+    chapters: ParsedChapter[],
+  ): Array<{ index: number; title: string; content: string }> {
     return chapters.map(ch => ({
       index: ch.index,
       title: ch.title,
+      content: ch.content,
     }));
   }
 }

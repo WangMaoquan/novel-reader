@@ -6,7 +6,6 @@ import { Chapter } from './chapter.entity';
 import { TxtParserService } from './txt-parser.service';
 import { EpubParserService } from './epub-parser.service';
 import * as fs from 'fs';
-import AdmZip = require('adm-zip');
 
 @Injectable()
 export class BookService {
@@ -46,7 +45,7 @@ export class BookService {
       fileType: string;
       fileSize: number;
       totalChapters: number;
-      chapters: Array<{ index: number; title: string; href?: string }>;
+      chapters: Array<{ index: number; title: string; href?: string; content?: string }>;
     },
   ): Promise<Book> {
     const { chapters: _chapters, ...bookData } = data;
@@ -59,13 +58,14 @@ export class BookService {
 
     await queryRunner.query(
       `INSERT INTO books (id, title, author, cover, "filePath", "fileType", "fileSize", "totalChapters", "userId", "createdAt")
-       VALUES ('${bookId}', '${bookData.title}', '${bookData.author || ''}', '${bookData.cover || ''}', '${bookData.filePath}', '${bookData.fileType}', ${bookData.fileSize}, ${bookData.totalChapters}, '${userId}', '${createdAt}')`
+       VALUES ('${bookId}', '${bookData.title}', '${bookData.author || ''}', '${bookData.cover || ''}', '${bookData.filePath}', '${bookData.fileType}', ${bookData.fileSize}, ${bookData.totalChapters}, '${userId}', '${createdAt}')`,
     );
 
-    // Create chapter records
+    // Create chapter records with content
     for (const chapter of _chapters) {
+      const content = (chapter.content || '').replace(/'/g, "''");
       await queryRunner.query(
-        `INSERT INTO chapters (id, "index", title, href, "bookId") VALUES ('${crypto.randomUUID()}', ${chapter.index}, '${chapter.title}', '${chapter.href || ''}', '${bookId}')`
+        `INSERT INTO chapters (id, "index", title, href, content, "bookId") VALUES ('${crypto.randomUUID()}', ${chapter.index}, '${chapter.title}', '${chapter.href || ''}', '${content}', '${bookId}')`,
       );
     }
 
@@ -134,34 +134,20 @@ export class BookService {
   }
 
   async getChapterContent(bookId: string, chapterIndex: number, userId: string): Promise<string> {
-    const book = await this.findOne(bookId, userId);
+    await this.findOne(bookId, userId);
 
-    if (!book.filePath || !fs.existsSync(book.filePath)) {
-      throw new NotFoundException('书籍文件不存在');
+    // 直接从数据库读取预解析的章节内容
+    const chapters = await this.chapterRepository.find({
+      where: { bookId },
+      order: { index: 'ASC' },
+    });
+
+    const chapter = chapters[chapterIndex];
+
+    if (!chapter) {
+      throw new NotFoundException('章节不存在');
     }
 
-    if (book.fileType === 'txt') {
-      // TXT 文件返回全部内容，由前端解析
-      return fs.readFileSync(book.filePath, 'utf-8');
-    } else if (book.fileType === 'epub') {
-      // EPUB 文件从压缩包中提取章节内容
-      const chapters = await this.findChaptersByBookId(bookId);
-      const chapter = chapters[chapterIndex];
-
-      if (!chapter || !chapter.href) {
-        throw new NotFoundException('章节不存在');
-      }
-
-      const zip = new AdmZip(book.filePath);
-      const entry = zip.getEntry(chapter.href);
-
-      if (!entry) {
-        throw new NotFoundException('章节内容不存在');
-      }
-
-      return entry.getData().toString('utf-8');
-    }
-
-    throw new BadRequestException('不支持的文件类型');
+    return chapter.content || '';
   }
 }

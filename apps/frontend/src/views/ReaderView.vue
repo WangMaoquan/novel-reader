@@ -289,7 +289,7 @@ async function loadBook() {
       chapters.value = chapterList.map((ch: any) => ({
         index: ch.index,
         title: ch.title,
-        content: '',
+        content: ch.content || '',
         href: ch.href,
       }));
 
