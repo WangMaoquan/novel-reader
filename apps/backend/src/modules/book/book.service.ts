@@ -6,6 +6,7 @@ import { Chapter } from './chapter.entity';
 import { TxtParserService } from './txt-parser.service';
 import { EpubParserService } from './epub-parser.service';
 import * as fs from 'fs';
+import AdmZip = require('adm-zip');
 
 @Injectable()
 export class BookService {
@@ -49,24 +50,28 @@ export class BookService {
     },
   ): Promise<Book> {
     const { chapters: _chapters, ...bookData } = data;
-    const book = this.bookRepository.create({
-      ...bookData,
-      userId,
-    });
-    const savedBook = await this.bookRepository.save(book);
+
+    const queryRunner = this.bookRepository.manager.connection.createQueryRunner();
+    await queryRunner.connect();
+
+    const bookId = crypto.randomUUID();
+    const createdAt = new Date().toISOString();
+
+    await queryRunner.query(
+      `INSERT INTO books (id, title, author, cover, "filePath", "fileType", "fileSize", "totalChapters", "userId", "createdAt")
+       VALUES ('${bookId}', '${bookData.title}', '${bookData.author || ''}', '${bookData.cover || ''}', '${bookData.filePath}', '${bookData.fileType}', ${bookData.fileSize}, ${bookData.totalChapters}, '${userId}', '${createdAt}')`
+    );
 
     // Create chapter records
     for (const chapter of _chapters) {
-      const chapterEntity = this.chapterRepository.create({
-        index: chapter.index,
-        title: chapter.title,
-        href: chapter.href || '',
-        bookId: savedBook.id,
-      });
-      await this.chapterRepository.save(chapterEntity);
+      await queryRunner.query(
+        `INSERT INTO chapters (id, "index", title, href, "bookId") VALUES ('${crypto.randomUUID()}', ${chapter.index}, '${chapter.title}', '${chapter.href || ''}', '${bookId}')`
+      );
     }
 
-    return savedBook;
+    await queryRunner.release();
+
+    return this.findOne(bookId, userId);
   }
 
   async findChaptersByBookId(bookId: string): Promise<Chapter[]> {
@@ -126,5 +131,37 @@ export class BookService {
       throw new NotFoundException('书籍文件不存在');
     }
     return fs.readFileSync(book.filePath, 'utf-8');
+  }
+
+  async getChapterContent(bookId: string, chapterIndex: number, userId: string): Promise<string> {
+    const book = await this.findOne(bookId, userId);
+
+    if (!book.filePath || !fs.existsSync(book.filePath)) {
+      throw new NotFoundException('书籍文件不存在');
+    }
+
+    if (book.fileType === 'txt') {
+      // TXT 文件返回全部内容，由前端解析
+      return fs.readFileSync(book.filePath, 'utf-8');
+    } else if (book.fileType === 'epub') {
+      // EPUB 文件从压缩包中提取章节内容
+      const chapters = await this.findChaptersByBookId(bookId);
+      const chapter = chapters[chapterIndex];
+
+      if (!chapter || !chapter.href) {
+        throw new NotFoundException('章节不存在');
+      }
+
+      const zip = new AdmZip(book.filePath);
+      const entry = zip.getEntry(chapter.href);
+
+      if (!entry) {
+        throw new NotFoundException('章节内容不存在');
+      }
+
+      return entry.getData().toString('utf-8');
+    }
+
+    throw new BadRequestException('不支持的文件类型');
   }
 }
