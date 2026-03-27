@@ -48,14 +48,15 @@ export class BookService {
       chapters: Array<{ index: number; title: string; href?: string }>;
     },
   ): Promise<Book> {
+    const { chapters: _chapters, ...bookData } = data;
     const book = this.bookRepository.create({
-      ...data,
+      ...bookData,
       userId,
     });
     const savedBook = await this.bookRepository.save(book);
 
     // Create chapter records
-    for (const chapter of data.chapters) {
+    for (const chapter of _chapters) {
       const chapterEntity = this.chapterRepository.create({
         index: chapter.index,
         title: chapter.title,
