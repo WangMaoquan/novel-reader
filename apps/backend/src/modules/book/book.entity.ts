@@ -32,7 +32,7 @@ export class Book {
   @Column()
   fileType: string;
 
-  @Column('bigint')
+  @Column('int')
   fileSize: number;
 
   @Column({ default: 0 })
