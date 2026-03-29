@@ -1,18 +1,17 @@
-import { IsString, IsOptional, MaxLength } from 'class-validator';
+import { IsString, MinLength, MaxLength } from 'class-validator';
 
 export class UpdateUserDto {
   @IsString()
-  @IsOptional()
+  @MinLength(3)
   @MaxLength(100)
   username?: string;
 
   @IsString()
-  @IsOptional()
+  @MinLength(6)
   @MaxLength(200)
-  email?: string;
+  password?: string;
 
   @IsString()
-  @IsOptional()
   @MaxLength(200)
   avatar?: string;
 }
