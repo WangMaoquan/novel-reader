@@ -11,6 +11,7 @@ import { UserBooksModule } from './modules/user-books/user-books.module';
 import { ReadingHistoryModule } from './modules/reading-history/reading-history.module';
 import { BookmarksModule } from './modules/bookmarks/bookmarks.module';
 import { HighlightsModule } from './modules/highlights/highlights.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { HighlightsModule } from './modules/highlights/highlights.module';
     ReadingHistoryModule,
     BookmarksModule,
     HighlightsModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
