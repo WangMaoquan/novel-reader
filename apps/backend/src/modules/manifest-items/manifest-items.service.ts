@@ -1,24 +1,63 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { ManifestItems } from './manifest-items.entity';
 
 @Injectable()
 export class ManifestItemsService {
+  constructor(
+    @InjectRepository(ManifestItems)
+    private manifestItemsRepository: Repository<ManifestItems>,
+  ) {}
+
   async findAll(bookFileId?: number): Promise<ManifestItems[]> {
-    console.log(`查找清单项列表: bookFileId=${bookFileId}`);
-    return [];
+    const where = bookFileId ? { bookFileId } : {};
+    return await this.manifestItemsRepository.find({
+      where,
+      order: { id: 'ASC' },
+    });
   }
 
-  async findOne(id: number): Promise<ManifestItems | null> {
-    console.log(`查找清单项: ID=${id}`);
-    return null;
+  async findOne(id: number): Promise<ManifestItems> {
+    const item = await this.manifestItemsRepository.findOne({
+      where: { id },
+      relations: ['bookFile'],
+    });
+    if (!item) {
+      throw new NotFoundException(`清单项 ${id} 不存在`);
+    }
+    return item;
   }
 
-  async create(data: Partial<ManifestItems>): Promise<ManifestItems> {
-    console.log('创建清单项:', data);
-    return {} as ManifestItems;
+  async findByBookFile(bookFileId: number): Promise<ManifestItems[]> {
+    return await this.manifestItemsRepository.find({
+      where: { bookFileId },
+      order: { id: 'ASC' },
+    });
+  }
+
+  async create(data: {
+    bookFileId: number;
+    itemId: string;
+    href: string;
+    mediaType?: string;
+    isCover?: boolean;
+  }): Promise<ManifestItems> {
+    const item = this.manifestItemsRepository.create(data);
+    return await this.manifestItemsRepository.save(item);
+  }
+
+  async batchCreate(items: Partial<ManifestItems>[]): Promise<ManifestItems[]> {
+    const entities = this.manifestItemsRepository.create(items);
+    return await this.manifestItemsRepository.save(entities);
   }
 
   async remove(id: number): Promise<void> {
-    console.log(`删除清单项: ID=${id}`);
+    const item = await this.findOne(id);
+    await this.manifestItemsRepository.remove(item);
+  }
+
+  async removeByBookFile(bookFileId: number): Promise<void> {
+    await this.manifestItemsRepository.delete({ bookFileId });
   }
 }
