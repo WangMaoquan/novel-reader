@@ -10,6 +10,8 @@ import {
   ParseIntPipe,
 } from '@nestjs/common';
 import { BooksService } from './books.service';
+import { CreateBookDto } from './dto/create-book.dto';
+import { UpdateBookDto } from './dto/update-book.dto';
 
 @Controller('books')
 export class BooksController {
@@ -17,10 +19,11 @@ export class BooksController {
 
   @Get()
   async findAll(@Query('page') page?: number, @Query('limit') limit?: number) {
+    const result = await this.booksService.findAll(page, limit);
     return {
-      message: '获取书籍列表 - 待实现',
-      data: [],
-      total: 0,
+      message: '获取书籍列表成功',
+      data: result.data,
+      total: result.total,
       page: page || 1,
       limit: limit || 10,
     };
@@ -28,29 +31,37 @@ export class BooksController {
 
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
-    return { message: `获取书籍 ${id} 详情 - 待实现`, data: null };
-  }
-
-  @Get(':id/chapters')
-  async getChapters(@Param('id', ParseIntPipe) id: number) {
-    return { message: `获取书籍 ${id} 章节列表 - 待实现`, data: [] };
+    const book = await this.booksService.findOne(id);
+    return {
+      message: '获取书籍详情成功',
+      data: book,
+    };
   }
 
   @Post()
-  async create(@Body() _createBookDto: Record<string, unknown>) {
-    return { message: '创建书籍 - 待实现', data: null };
+  async create(@Body() createBookDto: CreateBookDto) {
+    const book = await this.booksService.create(createBookDto);
+    return {
+      message: '创建书籍成功',
+      data: book,
+    };
   }
 
   @Put(':id')
-  async update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() _updateBookDto: Record<string, unknown>,
-  ) {
-    return { message: `更新书籍 ${id} - 待实现`, data: null };
+  async update(@Param('id', ParseIntPipe) id: number, @Body() updateBookDto: UpdateBookDto) {
+    const book = await this.booksService.update(id, updateBookDto);
+    return {
+      message: '更新书籍成功',
+      data: book,
+    };
   }
 
   @Delete(':id')
   async remove(@Param('id', ParseIntPipe) id: number) {
-    return { message: `删除书籍 ${id} - 待实现`, success: true };
+    await this.booksService.remove(id);
+    return {
+      message: '删除书籍成功',
+      success: true,
+    };
   }
 }
