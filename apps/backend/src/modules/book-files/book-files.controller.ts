@@ -7,6 +7,7 @@ import {
   Query,
   ParseIntPipe,
   UploadedFile,
+  Body,
 } from '@nestjs/common';
 import { BookFilesService } from './book-files.service';
 
@@ -15,22 +16,39 @@ export class BookFilesController {
   constructor(private readonly bookFilesService: BookFilesService) {}
 
   @Get()
-  async findAll(@Query('bookId') _bookId?: number) {
-    return { message: '获取文件列表 - 待实现', data: [], total: 0 };
+  async findAll(@Query('bookId') bookId?: number) {
+    const result = await this.bookFilesService.findAll(bookId);
+    return {
+      message: '获取文件列表成功',
+      data: result.data,
+      total: result.total,
+    };
   }
 
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
-    return { message: `获取文件 ${id} - 待实现`, data: null };
+    const bookFile = await this.bookFilesService.findOne(id);
+    return {
+      message: '获取文件详情成功',
+      data: bookFile,
+    };
   }
 
   @Post('upload')
-  async upload(@UploadedFile() _file: Record<string, unknown>) {
-    return { message: '上传文件 - 待实现', data: null };
+  async upload(@Body('bookId') bookId: number, @UploadedFile() file: Express.Multer.File) {
+    const bookFile = await this.bookFilesService.upload(bookId, file);
+    return {
+      message: '上传文件成功',
+      data: bookFile,
+    };
   }
 
   @Delete(':id')
   async remove(@Param('id', ParseIntPipe) id: number) {
-    return { message: `删除文件 ${id} - 待实现`, success: true };
+    await this.bookFilesService.remove(id);
+    return {
+      message: '删除文件成功',
+      success: true,
+    };
   }
 }
