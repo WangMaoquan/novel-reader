@@ -16,35 +16,60 @@ export class ChaptersController {
   constructor(private readonly chaptersService: ChaptersService) {}
 
   @Get()
-  async findAll(@Query('bookFileId') _bookFileId?: number) {
-    return { message: '获取章节列表 - 待实现', data: [], total: 0 };
+  async findAll(@Query('bookFileId') bookFileId?: number) {
+    const result = await this.chaptersService.findAll(bookFileId);
+    return {
+      message: '获取章节列表成功',
+      data: result.data,
+      total: result.total,
+    };
   }
 
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
-    return { message: `获取章节 ${id} - 待实现`, data: null };
-  }
-
-  @Get(':id/content')
-  async getContent(@Param('id', ParseIntPipe) id: number) {
-    return { message: `获取章节 ${id} 内容 - 待实现`, content: '' };
+    const chapter = await this.chaptersService.findOne(id);
+    return {
+      message: '获取章节详情成功',
+      data: chapter,
+    };
   }
 
   @Post()
-  async create(@Body() _createChapterDto: Record<string, unknown>) {
-    return { message: '创建章节 - 待实现', data: null };
+  async create(
+    @Body()
+    createChapterDto: {
+      bookFileId: number;
+      spineIndex: number;
+      href: string;
+      title?: string;
+      content?: string;
+    },
+  ) {
+    const chapter = await this.chaptersService.create(createChapterDto);
+    return {
+      message: '创建章节成功',
+      data: chapter,
+    };
   }
 
   @Put(':id')
   async update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() _updateChapterDto: Record<string, unknown>,
+    @Body() updateChapterDto: { title?: string; content?: string; wordCount?: number },
   ) {
-    return { message: `更新章节 ${id} - 待实现`, data: null };
+    const chapter = await this.chaptersService.update(id, updateChapterDto);
+    return {
+      message: '更新章节成功',
+      data: chapter,
+    };
   }
 
   @Delete(':id')
   async remove(@Param('id', ParseIntPipe) id: number) {
-    return { message: `删除章节 ${id} - 待实现`, success: true };
+    await this.chaptersService.remove(id);
+    return {
+      message: '删除章节成功',
+      success: true,
+    };
   }
 }
