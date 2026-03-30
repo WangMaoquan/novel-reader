@@ -7,9 +7,13 @@ import {
   Query,
   ParseIntPipe,
   UploadedFile,
-  Body,
+  UseInterceptors,
+  UseGuards,
+  Request,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { BookFilesService } from './book-files.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('book-files')
 export class BookFilesController {
@@ -35,8 +39,13 @@ export class BookFilesController {
   }
 
   @Post('upload')
-  async upload(@Body('bookId') bookId: number, @UploadedFile() file: Express.Multer.File) {
-    const bookFile = await this.bookFilesService.upload(bookId, file);
+  @UseGuards(JwtAuthGuard)
+  @UseInterceptors(FileInterceptor('file'))
+  async upload(
+    @Request() req: { user: { id: number } },
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    const bookFile = await this.bookFilesService.upload(req.user.id, file);
     return {
       message: '上传文件成功',
       data: bookFile,

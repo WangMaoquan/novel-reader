@@ -11,6 +11,7 @@ import { BooksService } from '../books/books.service';
 import { SeriesService } from '../series/series.service';
 import { ChaptersService } from '../chapters/chapters.service';
 import { ManifestItemsService } from '../manifest-items/manifest-items.service';
+import { UserBooksService } from '../user-books/user-books.service';
 import { ModuleRef } from '@nestjs/core';
 
 const parseXml = promisify(parseString);
@@ -51,6 +52,7 @@ export class BookFilesService {
     private booksService: BooksService,
     private seriesService: SeriesService,
     private manifestItemsService: ManifestItemsService,
+    private userBooksService: UserBooksService,
     @Inject() private moduleRef: ModuleRef,
   ) {
     if (!fs.existsSync(this.uploadDir)) {
@@ -86,15 +88,32 @@ export class BookFilesService {
     });
   }
 
-  async upload(bookId: number, file: Express.Multer.File): Promise<BookFiles> {
+  async upload(userId: number, file: Express.Multer.File): Promise<BookFiles> {
     const ext = path.extname(file.originalname);
     const filename = `${Date.now()}-${Math.random().toString(36).substring(7)}${ext}`;
     const filePath = path.join(this.uploadDir, filename);
 
+    // 用文件名作为书籍标题
+    const title = file.originalname.replace(ext, '');
+
+    // 先创建 Books 记录
+    const book = await this.booksService.create({
+      title,
+      authors: '',
+      volumeNumber: 1,
+    } as any);
+
+    // 创建用户藏书记录
+    await this.userBooksService.add({
+      userId,
+      bookId: book.id,
+    });
+
+    // 保存文件
     fs.writeFileSync(filePath, file.buffer);
 
     const bookFile = this.bookFilesRepository.create({
-      bookId,
+      bookId: book.id,
       filename: file.originalname,
       filePath,
       fileSize: file.size,
