@@ -39,13 +39,13 @@ export interface CreateBookmarkParams {
 export const readingService = {
   // 保存阅读进度
   async saveProgress(params: SaveProgressParams): Promise<ReadingProgress> {
-    const response = await api.post<ReadingProgress>('/reading-progress', params);
+    const response = await api.post<ReadingProgress>('/reading-history', params);
     return response.data;
   },
 
   // 获取阅读进度
   async getProgress(bookId: string): Promise<ReadingProgress | null> {
-    const response = await api.get<ReadingProgress | null>(`/reading-progress/book/${bookId}`);
+    const response = await api.get<ReadingProgress | null>(`/reading-history?bookId=${bookId}`);
     return response.data;
   },
 
@@ -54,13 +54,13 @@ export const readingService = {
     bookId: string,
     data: Partial<SaveProgressParams>,
   ): Promise<ReadingProgress> {
-    const response = await api.put<ReadingProgress>(`/reading-progress/book/${bookId}`, data);
+    const response = await api.put<ReadingProgress>(`/reading-history/${bookId}/position`, data);
     return response.data;
   },
 
   // 删除阅读进度
   async deleteProgress(bookId: string): Promise<{ success: boolean }> {
-    const response = await api.delete<{ success: boolean }>(`/reading-progress/book/${bookId}`);
+    const response = await api.delete<{ success: boolean }>(`/reading-history/${bookId}`);
     return response.data;
   },
 
@@ -72,7 +72,7 @@ export const readingService = {
 
   // 获取书籍的书签列表
   async getBookmarks(bookId: string): Promise<Bookmark[]> {
-    const response = await api.get<Bookmark[]>(`/bookmarks/book/${bookId}`);
+    const response = await api.get<Bookmark[]>(`/bookmarks?bookId=${bookId}`);
     return response.data;
   },
 

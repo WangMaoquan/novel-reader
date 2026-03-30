@@ -44,7 +44,7 @@ export const bookService = {
     const formData = new FormData();
     formData.append('file', file);
 
-    const response = await api.post<Book>('/books', formData, {
+    const response = await api.post<Book>('/book-files/upload', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -66,14 +66,14 @@ export const bookService = {
   },
 
   // 获取章节列表
-  async getChapters(id: string): Promise<Chapter[]> {
-    const response = await api.get<Chapter[]>(`/books/${id}/chapters`);
+  async getChapters(bookFileId: string): Promise<Chapter[]> {
+    const response = await api.get<Chapter[]>(`/chapters?bookFileId=${bookFileId}`);
     return response.data;
   },
 
   // 获取章节内容
-  async getChapterContent(bookId: string, chapterIndex: number): Promise<string> {
-    const response = await api.get<string>(`/books/${bookId}/chapters/${chapterIndex}/content`);
+  async getChapterContent(chapterId: string): Promise<string> {
+    const response = await api.get<string>(`/chapters/${chapterId}`);
     return response.data;
   },
 };
