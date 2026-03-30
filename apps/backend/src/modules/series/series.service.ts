@@ -36,15 +36,4 @@ export class SeriesService {
     const series = this.seriesRepository.create(seriesData);
     return await this.seriesRepository.save(series);
   }
-
-  async update(id: number, seriesData: Partial<Series>): Promise<Series> {
-    const series = await this.findOne(id);
-    Object.assign(series, seriesData);
-    return await this.seriesRepository.save(series);
-  }
-
-  async remove(id: number): Promise<void> {
-    const series = await this.findOne(id);
-    await this.seriesRepository.remove(series);
-  }
 }

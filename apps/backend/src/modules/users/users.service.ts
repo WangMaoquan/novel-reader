@@ -1,4 +1,4 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import { Injectable, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
@@ -10,29 +10,6 @@ export class UsersService {
     @InjectRepository(Users)
     private usersRepository: Repository<Users>,
   ) {}
-
-  async findAll(
-    page: number = 1,
-    limit: number = 10,
-  ): Promise<{ data: Omit<Users, 'passwordHash'>[]; total: number }> {
-    const [users, total] = await this.usersRepository.findAndCount({
-      skip: (page - 1) * limit,
-      take: limit,
-      order: { createdAt: 'DESC' },
-      select: ['id', 'username', 'email', 'avatar', 'createdAt', 'updatedAt'],
-    });
-
-    return { data: users, total };
-  }
-
-  async findOne(id: number): Promise<Omit<Users, 'passwordHash'> | null> {
-    const user = await this.usersRepository.findOne({
-      where: { id },
-      select: ['id', 'username', 'email', 'avatar', 'createdAt', 'updatedAt'],
-    });
-
-    return user;
-  }
 
   async create(userData: { username: string; email: string; password: string }): Promise<Users> {
     const existingUser = await this.usersRepository.findOne({
@@ -57,32 +34,13 @@ export class UsersService {
     return await this.usersRepository.save(newUser);
   }
 
-  async update(id: number, userData: Partial<Users>): Promise<Users> {
-    const user = await this.usersRepository.findOne({ where: { id } });
-    if (!user) {
-      throw new NotFoundException(`用户 ${id} 不存在`);
-    }
+  async findOne(id: number): Promise<Omit<Users, 'passwordHash'> | null> {
+    const user = await this.usersRepository.findOne({
+      where: { id },
+      select: ['id', 'username', 'email', 'avatar', 'createdAt', 'updatedAt'],
+    });
 
-    if (userData.username && userData.username !== user.username) {
-      const existingUser = await this.usersRepository.findOne({
-        where: { username: userData.username },
-      });
-      if (existingUser) {
-        throw new ConflictException('用户名已存在');
-      }
-    }
-
-    Object.assign(user, userData);
-    return await this.usersRepository.save(user);
-  }
-
-  async remove(id: number): Promise<void> {
-    const user = await this.usersRepository.findOne({ where: { id } });
-    if (!user) {
-      throw new NotFoundException(`用户 ${id} 不存在`);
-    }
-
-    await this.usersRepository.remove(user);
+    return user;
   }
 
   async findByUsername(username: string): Promise<Users | null> {

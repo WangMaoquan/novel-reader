@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, Logger, Inject } from '@nestjs/common';
+import { Injectable, Logger, Inject } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as fs from 'fs';
@@ -58,34 +58,6 @@ export class BookFilesService {
     if (!fs.existsSync(this.uploadDir)) {
       fs.mkdirSync(this.uploadDir, { recursive: true });
     }
-  }
-
-  async findAll(bookId?: number): Promise<{ data: BookFiles[]; total: number }> {
-    const where = bookId ? { bookId } : {};
-    const [data, total] = await this.bookFilesRepository.findAndCount({
-      where,
-      relations: ['book'],
-      order: { createdAt: 'DESC' },
-    });
-    return { data, total };
-  }
-
-  async findOne(id: number): Promise<BookFiles> {
-    const bookFile = await this.bookFilesRepository.findOne({
-      where: { id },
-      relations: ['book'],
-    });
-    if (!bookFile) {
-      throw new NotFoundException(`文件 ${id} 不存在`);
-    }
-    return bookFile;
-  }
-
-  async findByBook(bookId: number): Promise<BookFiles[]> {
-    return await this.bookFilesRepository.find({
-      where: { bookId },
-      order: { createdAt: 'DESC' },
-    });
   }
 
   async upload(userId: number, file: Express.Multer.File): Promise<BookFiles> {
@@ -414,15 +386,5 @@ export class BookFilesService {
   private countWords(html: string): number {
     const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
     return text.length;
-  }
-
-  async remove(id: number): Promise<void> {
-    const bookFile = await this.findOne(id);
-
-    if (fs.existsSync(bookFile.filePath)) {
-      fs.unlinkSync(bookFile.filePath);
-    }
-
-    await this.bookFilesRepository.remove(bookFile);
   }
 }

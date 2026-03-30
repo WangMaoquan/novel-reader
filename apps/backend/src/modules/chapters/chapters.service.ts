@@ -47,15 +47,4 @@ export class ChaptersService {
     const chapters = this.chaptersRepository.create(chaptersData);
     return await this.chaptersRepository.save(chapters);
   }
-
-  async update(id: number, chapterData: Partial<Chapters>): Promise<Chapters> {
-    const chapter = await this.findOne(id);
-    Object.assign(chapter, chapterData);
-    return await this.chaptersRepository.save(chapter);
-  }
-
-  async remove(id: number): Promise<void> {
-    const chapter = await this.findOne(id);
-    await this.chaptersRepository.remove(chapter);
-  }
 }
