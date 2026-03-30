@@ -1,17 +1,5 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Put,
-  Delete,
-  Param,
-  Body,
-  Query,
-  ParseIntPipe,
-} from '@nestjs/common';
+import { Controller, Get, Param, Query, ParseIntPipe } from '@nestjs/common';
 import { BooksService } from './books.service';
-import { CreateBookDto } from './dto/create-book.dto';
-import { UpdateBookDto } from './dto/update-book.dto';
 
 @Controller('books')
 export class BooksController {
@@ -35,33 +23,6 @@ export class BooksController {
     return {
       message: '获取书籍详情成功',
       data: book,
-    };
-  }
-
-  @Post()
-  async create(@Body() createBookDto: CreateBookDto) {
-    const book = await this.booksService.create(createBookDto);
-    return {
-      message: '创建书籍成功',
-      data: book,
-    };
-  }
-
-  @Put(':id')
-  async update(@Param('id', ParseIntPipe) id: number, @Body() updateBookDto: UpdateBookDto) {
-    const book = await this.booksService.update(id, updateBookDto);
-    return {
-      message: '更新书籍成功',
-      data: book,
-    };
-  }
-
-  @Delete(':id')
-  async remove(@Param('id', ParseIntPipe) id: number) {
-    await this.booksService.remove(id);
-    return {
-      message: '删除书籍成功',
-      success: true,
     };
   }
 }
