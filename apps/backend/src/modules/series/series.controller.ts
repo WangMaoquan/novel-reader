@@ -1,17 +1,5 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Put,
-  Delete,
-  Param,
-  Body,
-  Query,
-  ParseIntPipe,
-} from '@nestjs/common';
+import { Controller, Get, Param, Query, ParseIntPipe } from '@nestjs/common';
 import { SeriesService } from './series.service';
-import { CreateSeriesDto } from './dto/create-series.dto';
-import { UpdateSeriesDto } from './dto/update-series.dto';
 
 @Controller('series')
 export class SeriesController {
@@ -35,33 +23,6 @@ export class SeriesController {
     return {
       message: '获取丛书详情成功',
       data: series,
-    };
-  }
-
-  @Post()
-  async create(@Body() createSeriesDto: CreateSeriesDto) {
-    const series = await this.seriesService.create(createSeriesDto);
-    return {
-      message: '创建丛书成功',
-      data: series,
-    };
-  }
-
-  @Put(':id')
-  async update(@Param('id', ParseIntPipe) id: number, @Body() updateSeriesDto: UpdateSeriesDto) {
-    const series = await this.seriesService.update(id, updateSeriesDto);
-    return {
-      message: '更新丛书成功',
-      data: series,
-    };
-  }
-
-  @Delete(':id')
-  async remove(@Param('id', ParseIntPipe) id: number) {
-    await this.seriesService.remove(id);
-    return {
-      message: '删除丛书成功',
-      success: true,
     };
   }
 }
