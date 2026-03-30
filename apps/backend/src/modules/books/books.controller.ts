@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Delete, Param, Query, ParseIntPipe } from '@nestjs/common';
 import { BooksService } from './books.service';
 
 @Controller('books')
@@ -23,6 +23,15 @@ export class BooksController {
     return {
       message: '获取书籍详情成功',
       data: book,
+    };
+  }
+
+  @Delete(':id')
+  async remove(@Param('id', ParseIntPipe) id: number) {
+    await this.booksService.remove(id);
+    return {
+      message: '删除书籍成功',
+      success: true,
     };
   }
 }
