@@ -14,12 +14,12 @@ export class Books {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ name: 'series_id' })
-  seriesId!: number;
+  @Column({ name: 'series_id', nullable: true })
+  seriesId?: number;
 
-  @ManyToOne(() => Series)
+  @ManyToOne(() => Series, { nullable: true })
   @JoinColumn({ name: 'series_id' })
-  series!: Series;
+  series?: Series;
 
   @Column({ name: 'volume_number' })
   volumeNumber!: number;
