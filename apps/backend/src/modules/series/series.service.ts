@@ -28,6 +28,10 @@ export class SeriesService {
     return series;
   }
 
+  async findByTitle(title: string): Promise<Series | null> {
+    return await this.seriesRepository.findOne({ where: { title } });
+  }
+
   async create(seriesData: { title: string; description?: string }): Promise<Series> {
     const series = this.seriesRepository.create(seriesData);
     return await this.seriesRepository.save(series);

@@ -43,6 +43,11 @@ export class ChaptersService {
     return await this.chaptersRepository.save(chapter);
   }
 
+  async batchCreate(chaptersData: Partial<Chapters>[]): Promise<Chapters[]> {
+    const chapters = this.chaptersRepository.create(chaptersData);
+    return await this.chaptersRepository.save(chapters);
+  }
+
   async update(id: number, chapterData: Partial<Chapters>): Promise<Chapters> {
     const chapter = await this.findOne(id);
     Object.assign(chapter, chapterData);
