@@ -19,7 +19,6 @@ export class HighlightsController {
   async findAll(@Query('userId') userId?: number) {
     const data = await this.highlightsService.findAll(userId);
     return {
-      message: '获取高亮列表成功',
       data,
     };
   }
@@ -28,7 +27,6 @@ export class HighlightsController {
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const highlight = await this.highlightsService.findOne(id);
     return {
-      message: '获取高亮详情成功',
       data: highlight,
     };
   }
@@ -47,7 +45,6 @@ export class HighlightsController {
   ) {
     const highlight = await this.highlightsService.create(createDto);
     return {
-      message: '创建高亮成功',
       data: highlight,
     };
   }
@@ -65,7 +62,6 @@ export class HighlightsController {
   ) {
     const highlight = await this.highlightsService.update(id, updateDto);
     return {
-      message: '更新高亮成功',
       data: highlight,
     };
   }
@@ -74,7 +70,6 @@ export class HighlightsController {
   async remove(@Param('id', ParseIntPipe) id: number) {
     await this.highlightsService.remove(id);
     return {
-      message: '删除高亮成功',
       success: true,
     };
   }

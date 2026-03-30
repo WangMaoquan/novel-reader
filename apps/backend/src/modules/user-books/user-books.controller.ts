@@ -19,7 +19,6 @@ export class UserBooksController {
   async findAll(@Query('userId') userId?: number) {
     const data = await this.userBooksService.findAll(userId);
     return {
-      message: '获取用户藏书列表成功',
       data,
     };
   }
@@ -28,7 +27,6 @@ export class UserBooksController {
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const userBook = await this.userBooksService.findOne(id);
     return {
-      message: '获取用户藏书详情成功',
       data: userBook,
     };
   }
@@ -37,7 +35,6 @@ export class UserBooksController {
   async add(@Body() addBookDto: { userId: number; bookId: number }) {
     const userBook = await this.userBooksService.add(addBookDto);
     return {
-      message: '添加用户藏书成功',
       data: userBook,
     };
   }
@@ -49,7 +46,6 @@ export class UserBooksController {
   ) {
     const userBook = await this.userBooksService.updateProgress(id, progressDto);
     return {
-      message: '更新阅读进度成功',
       data: userBook,
     };
   }
@@ -58,7 +54,6 @@ export class UserBooksController {
   async remove(@Param('id', ParseIntPipe) id: number) {
     await this.userBooksService.remove(id);
     return {
-      message: '移除用户藏书成功',
       success: true,
     };
   }

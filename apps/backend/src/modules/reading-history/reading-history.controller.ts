@@ -19,7 +19,6 @@ export class ReadingHistoryController {
   async findAll(@Query('userId') userId?: number) {
     const data = await this.readingHistoryService.findAll(userId);
     return {
-      message: '获取阅读历史成功',
       data,
     };
   }
@@ -28,7 +27,6 @@ export class ReadingHistoryController {
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const history = await this.readingHistoryService.findOne(id);
     return {
-      message: '获取阅读历史详情成功',
       data: history,
     };
   }
@@ -37,7 +35,6 @@ export class ReadingHistoryController {
   async create(@Body() createDto: { userId: number; chapterId: number; position?: number }) {
     const history = await this.readingHistoryService.create(createDto);
     return {
-      message: '创建阅读历史成功',
       data: history,
     };
   }
@@ -49,7 +46,6 @@ export class ReadingHistoryController {
   ) {
     const history = await this.readingHistoryService.updatePosition(id, positionDto.position);
     return {
-      message: '更新阅读位置成功',
       data: history,
     };
   }
@@ -58,7 +54,6 @@ export class ReadingHistoryController {
   async remove(@Param('id', ParseIntPipe) id: number) {
     await this.readingHistoryService.remove(id);
     return {
-      message: '删除阅读历史成功',
       success: true,
     };
   }

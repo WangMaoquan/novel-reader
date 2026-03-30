@@ -23,7 +23,6 @@ export class BookFilesController {
   ) {
     const bookFile = await this.bookFilesService.upload(req.user.id, file);
     return {
-      message: '上传文件成功',
       data: bookFile,
     };
   }

@@ -19,7 +19,6 @@ export class BookmarksController {
   async findAll(@Query('userId') userId?: number) {
     const data = await this.bookmarksService.findAll(userId);
     return {
-      message: '获取书签列表成功',
       data,
     };
   }
@@ -28,7 +27,6 @@ export class BookmarksController {
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const bookmark = await this.bookmarksService.findOne(id);
     return {
-      message: '获取书签详情成功',
       data: bookmark,
     };
   }
@@ -39,7 +37,6 @@ export class BookmarksController {
   ) {
     const bookmark = await this.bookmarksService.create(createDto);
     return {
-      message: '创建书签成功',
       data: bookmark,
     };
   }
@@ -51,7 +48,6 @@ export class BookmarksController {
   ) {
     const bookmark = await this.bookmarksService.update(id, updateDto);
     return {
-      message: '更新书签成功',
       data: bookmark,
     };
   }
@@ -60,7 +56,6 @@ export class BookmarksController {
   async remove(@Param('id', ParseIntPipe) id: number) {
     await this.bookmarksService.remove(id);
     return {
-      message: '删除书签成功',
       success: true,
     };
   }

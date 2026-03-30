@@ -9,7 +9,6 @@ export class SeriesController {
   async findAll(@Query('page') page?: number, @Query('limit') limit?: number) {
     const result = await this.seriesService.findAll(page, limit);
     return {
-      message: '获取丛书列表成功',
       data: result.data,
       total: result.total,
       page: page || 1,
@@ -21,7 +20,6 @@ export class SeriesController {
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const series = await this.seriesService.findOne(id);
     return {
-      message: '获取丛书详情成功',
       data: series,
     };
   }
