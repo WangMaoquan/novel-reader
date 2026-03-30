@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SeriesModule } from './modules/series/series.module';
@@ -23,6 +23,23 @@ import { AuthModule } from './modules/auth/auth.module';
       useFactory: (configService: ConfigService) => {
         const nodeEnv = configService.get('NODE_ENV');
         const isProduction = nodeEnv === 'production';
+        const databaseUrl = configService.get('DATABASE_URL');
+        if (databaseUrl) {
+          return {
+            type: 'postgres',
+            url: databaseUrl,
+            entities: [__dirname + '/**/*.entity{.ts,.js}'],
+            synchronize: !isProduction,
+            autoLoadEntities: true,
+            migrations: ['src/migrations/**/*.ts'],
+            cli: {
+              migrationsDir: 'src/migrations',
+            },
+            extra: {
+              connectionLimit: 10,
+            },
+          };
+        }
 
         return {
           type: 'postgres',
@@ -47,9 +64,9 @@ import { AuthModule } from './modules/auth/auth.module';
     }),
     SeriesModule,
     BooksModule,
-    BookFilesModule,
-    ChaptersModule,
-    ManifestItemsModule,
+    forwardRef(() => BookFilesModule),
+    forwardRef(() => ChaptersModule),
+    forwardRef(() => ManifestItemsModule),
     UsersModule,
     UserBooksModule,
     ReadingHistoryModule,
