@@ -26,6 +26,7 @@
     "class-validator": "^0.14.0",
     "morgan": "^1.10.1",
     "multer": "^2.1.1",
+    "nest-winston": "^1.10.2",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
@@ -36,6 +37,7 @@
     "sql.js": "^1.14.1",
     "typeorm": "^0.3.20",
     "uuid": "^9.0.0",
+    "winston": "^3.19.0",
     "xml2js": "^0.6.2"
   },
   "devDependencies": {

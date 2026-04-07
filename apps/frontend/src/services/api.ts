@@ -22,7 +22,7 @@ api.interceptors.request.use(
 
 // 响应拦截器 - 处理错误
 api.interceptors.response.use(
-  response => response,
+  response => response.data,
   error => {
     if (error.response?.status === 401) {
       localStorage.removeItem('token');

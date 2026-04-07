@@ -24,10 +24,12 @@ import { AuthModule } from './modules/auth/auth.module';
         const nodeEnv = configService.get('NODE_ENV');
         const isProduction = nodeEnv === 'production';
         const databaseUrl = configService.get('DATABASE_URL');
+        const datebaseName = configService.get('DATABASE_DB_NAME');
         if (databaseUrl) {
           return {
             type: 'postgres',
             url: databaseUrl,
+            database: datebaseName,
             entities: [__dirname + '/**/*.entity{.ts,.js}'],
             synchronize: !isProduction,
             autoLoadEntities: true,

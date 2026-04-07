@@ -119,7 +119,7 @@ onMounted(async () => {
 async function loadBooks() {
   loading.value = true;
   try {
-    books.value = await bookService.getBooks();
+    books.value = (await bookService.getBooks()).data;
   } catch (err) {
     console.error('Failed to load books:', err);
   } finally {

@@ -94,7 +94,7 @@ async function handleLogin() {
 
   try {
     const response = await authService.login(form.value);
-    authService.setToken(response.token);
+    authService.setToken(response.accessToken);
     router.push('/');
   } catch (err: unknown) {
     if (err && typeof err === 'object' && 'response' in err) {
