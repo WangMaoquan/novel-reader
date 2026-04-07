@@ -1,0 +1,160 @@
+{
+  "$": {
+    "xmlns:dc": "http://purl.org/dc/elements/1.1/",
+    "xmlns:opf": "http://www.idpf.org/2007/opf"
+  },
+  "dc:title": [
+    {
+      "_": "继母的拖油瓶是我的前女友 第一卷 过去的恋情不肯结束",
+      "$": {
+        "id": "id"
+      }
+    }
+  ],
+  "dc:creator": [
+    {
+      "_": "紙城境介",
+      "$": {
+        "id": "id-2"
+      }
+    },
+    {
+      "_": "たかやKi",
+      "$": {
+        "id": "id-3"
+      }
+    }
+  ],
+  "dc:identifier": [
+    "calibre:27355",
+    "uuid:6c199e63-87a3-4fd6-b5f0-e10f46609012",
+    {
+      "_": "urn:uuid:79a0668a-a751-11f0-b505-08bfb888ec3a",
+      "$": {
+        "id": "BookId"
+      }
+    }
+  ],
+  "dc:source": [
+    "https://www.wenku8.cc/book/2509.htm"
+  ],
+  "dc:language": [
+    "zh"
+  ],
+  "dc:contributor": [
+    {
+      "_": "calibre (8.4.0) [https://calibre-ebook.com]",
+      "$": {
+        "id": "id-1"
+      }
+    }
+  ],
+  "dc:description": [
+    "一对男女在某一所国中成为男女朋友，耍一阵子甜蜜，为了一点小事互相误会，生气烦躁变得多过怦然心动…… 后来趁着毕业的机会分手了。\n然而即将升上高中的两人──伊理户水斗与绫井结女，竟以意想不到的形式重逢。\n「当然是我当哥哥了。」「我才是姐姐，这还用说吗？」\n爸妈再婚对象的拖油瓶，居然是才刚分手的前任！\n前情侣顾虑到爸妈的心情，说好了必须遵守「谁把对方看成异性就算输」的「兄弟姐妹规定」，然而──又是洗澡出来不期而遇，又是两人独处的上学放学……\n「当时」的回忆加上同住一个屋檐下的状况，害得两人无法不注意对方的一举一动！？"
+  ],
+  "dc:publisher": [
+    "角川文库"
+  ],
+  "dc:subject": [
+    "校园",
+    "欢乐向",
+    "青春",
+    "恋爱",
+    "后宫"
+  ],
+  "opf:meta": [
+    {
+      "_": "main",
+      "$": {
+        "refines": "#id",
+        "property": "title-type"
+      }
+    },
+    {
+      "_": "继母的拖油瓶是我的前女友 第一卷 过去的恋情不肯结束",
+      "$": {
+        "refines": "#id",
+        "property": "file-as"
+      }
+    },
+    {
+      "_": "bkp",
+      "$": {
+        "refines": "#id-1",
+        "property": "role",
+        "scheme": "marc:relators"
+      }
+    },
+    {
+      "_": "aut",
+      "$": {
+        "refines": "#id-2",
+        "property": "role",
+        "scheme": "marc:relators"
+      }
+    },
+    {
+      "_": "紙城境介",
+      "$": {
+        "refines": "#id-2",
+        "property": "file-as"
+      }
+    },
+    {
+      "_": "aut",
+      "$": {
+        "refines": "#id-3",
+        "property": "role",
+        "scheme": "marc:relators"
+      }
+    },
+    {
+      "_": "たかやKi",
+      "$": {
+        "refines": "#id-3",
+        "property": "file-as"
+      }
+    },
+    {
+      "_": "继母的拖油瓶是我的前女友",
+      "$": {
+        "property": "belongs-to-collection",
+        "id": "id-4"
+      }
+    },
+    {
+      "_": "series",
+      "$": {
+        "refines": "#id-4",
+        "property": "collection-type"
+      }
+    },
+    {
+      "_": "1",
+      "$": {
+        "refines": "#id-4",
+        "property": "group-position"
+      }
+    },
+    {
+      "_": "{\n  \"#ill\": {\n    \"#extra#\": null,\n    \"#value#\": null,\n    \"category_sort\": \"value\",\n    \"colnum\": 1,\n    \"column\": \"value\",\n    \"datatype\": \"text\",\n    \"display\": {\n      \"description\": \"\",\n      \"use_decorations\": false\n    },\n    \"is_category\": true,\n    \"is_csp\": false,\n    \"is_custom\": true,\n    \"is_editable\": true,\n    \"is_multiple\": null,\n    \"is_multiple2\": {},\n    \"kind\": \"field\",\n    \"label\": \"ill\",\n    \"link_column\": \"value\",\n    \"name\": \"Illust\",\n    \"rec_index\": 22,\n    \"search_terms\": [\n      \"#ill\"\n    ],\n    \"table\": \"custom_column_1\"\n  }\n}",
+      "$": {
+        "property": "calibre:user_metadata"
+      }
+    }
+  ],
+  "meta": [
+    {
+      "$": {
+        "name": "cover",
+        "content": "img111627.jpg"
+      }
+    },
+    {
+      "_": "2025-10-12T00:00:00Z",
+      "$": {
+        "property": "dcterms:modified"
+      }
+    }
+  ]
+}

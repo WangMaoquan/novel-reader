@@ -1,0 +1,82 @@
+{
+  "$": {
+    "toc": "ncxuks"
+  },
+  "itemref": [
+    {
+      "$": {
+        "idref": "Cover.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter0.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter1.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter2.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter3.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter4.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter5.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter6.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter7.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter8.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter9.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter10.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter11.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "chapter12.xhtml"
+      }
+    },
+    {
+      "$": {
+        "idref": "Credits.xhtml"
+      }
+    }
+  ]
+}
